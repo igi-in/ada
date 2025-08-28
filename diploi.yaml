@@ -1,0 +1,124 @@
+# This file is used to build the infrastructure for a deployment.
+# After editing something here, apply the changes on the Diploi dashboard.
+# For more information, see https://diploi.com/yaml
+
+diploiVersion: v1.0
+components:
+  - name: Next.js
+    identifier: next
+    package: https://github.com/diploi/component-nextjs#main
+    env:
+      include:
+        - mariadb.*
+        - minio.*
+        - mongo.*
+        - redis.*
+        - postgres.*
+  - name: React + Vite
+    identifier: react-vite
+    package: https://github.com/diploi/component-react-vite#main
+    env:
+      include:
+        - mariadb.*
+        - minio.*
+        - mongo.*
+        - redis.*
+        - postgres.*
+  - name: Bun
+    identifier: bun
+    package: https://github.com/diploi/component-bun#main
+    env:
+      include:
+        - mariadb.*
+        - minio.*
+        - mongo.*
+        - redis.*
+        - postgres.*
+  - name: Node.js
+    identifier: node
+    package: https://github.com/diploi/component-nodejs#main
+    env:
+      include:
+        - mariadb.*
+        - minio.*
+        - mongo.*
+        - redis.*
+        - postgres.*
+  - name: Astro
+    identifier: astro
+    package: https://github.com/diploi/component-astro#main
+    env:
+      include:
+        - mariadb.*
+        - minio.*
+        - mongo.*
+        - redis.*
+        - postgres.*
+  - name: SvelteKit
+    identifier: sveltekit
+    package: https://github.com/diploi/component-sveltekit#main
+    env:
+      include:
+        - mariadb.*
+        - minio.*
+        - mongo.*
+        - redis.*
+        - postgres.*
+  - name: Nue
+    identifier: nue
+    package: https://github.com/diploi/component-nue#main
+    env:
+      include:
+        - mariadb.*
+        - minio.*
+        - mongo.*
+        - redis.*
+        - postgres.*
+  - name: Django
+    identifier: django
+    package: https://github.com/diploi/component-django#main
+    env:
+      include:
+        - mariadb.*
+        - minio.*
+        - mongo.*
+        - redis.*
+        - postgres.*
+  - name: Hono
+    identifier: hono
+    package: https://github.com/diploi/component-hono#main
+    env:
+      include:
+        - mariadb.*
+        - minio.*
+        - mongo.*
+        - redis.*
+        - postgres.*
+  - name: Ghost
+    identifier: ghost
+    package: https://github.com/diploi/component-ghost#v5.130.0
+    env:
+      include:
+        - minio.*
+        - mongo.*
+        - redis.*
+        - postgres.*
+        - mariadb.MARIADB_HOST:database__connection__host
+        - mariadb.MARIADB_USER:database__connection__user
+        - mariadb.MARIADB_PASSWORD:database__connection__password
+addons:
+  - name: PostgreSQL
+    identifier: postgres
+    package: https://github.com/diploi/addon-postgres#main
+  - name: Redis
+    identifier: redis
+    package: https://github.com/diploi/addon-redis#main
+  - name: MongoDB
+    identifier: mongo
+    package: https://github.com/diploi/addon-mongo#main
+  - name: MinIO
+    identifier: minio
+    package: https://github.com/diploi/addon-minio#2025-06-13T11-33-47Z
+  - name: MariaDB
+    identifier: mariadb
+    package: https://github.com/diploi/addon-mariadb#main

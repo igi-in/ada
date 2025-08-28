@@ -1,0 +1,24 @@
+FROM python:3.13-alpine AS base
+
+ARG FOLDER=/app
+
+WORKDIR ${FOLDER}
+
+RUN apk add --no-cache shadow
+
+RUN groupadd -g 1000 devgroup && \
+    useradd -u 1000 -g 1000 -m devuser
+
+COPY . /app
+
+RUN chown -R devuser:devgroup /app
+
+RUN pip3 install -r requirements.txt --no-cache-dir
+
+USER devuser
+
+EXPOSE 8000
+
+ENTRYPOINT [ "python3" ]
+
+CMD [ "manage.py", "runserver", "0.0.0.0:8000" ]
